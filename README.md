@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ✈️ Flight Radar 2024 - Real-Time Flight Tracking Pipeline
 
 This project simulates a **real-time flight tracking system** (similar to AirRadar 2024) using a modern data engineering pipeline.  
@@ -132,3 +133,6 @@ docker-compose down -v
 - Postgres DB: **flights_project**  
 - Streamlit UI shows flight map with status colors (On Time / Delayed / Cancelled).  
 - All services are containerized and orchestrated via **Docker Compose**.  
+=======
+# Flight-Session-Tracker
+>>>>>>> 38e135dc6bf3ef9b3aa87f3aa3cf2dbf4bacea31
