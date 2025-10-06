@@ -1,8 +1,7 @@
 <<<<<<< HEAD
-# ✈️ Flight Radar 2024 - Real-Time Flight Tracking Pipeline
+# ✈️ Flight Radar 2025 - Real-Time Flight Tracking Pipeline
 
-This project simulates a **real-time flight tracking system** (similar to AirRadar 2024) using a modern data engineering pipeline.  
-It generates fake flight events, streams them through Kafka, processes with Spark, stores in PostgreSQL, and visualizes with Streamlit.
+It establishes a modern data pipeline for generating, streaming, processing, and visualizing fake flight event data. The system uses Python (Faker) to produce mock flight events, which are then streamed through Kafka as a real-time message broker. Spark Structured Streaming consumes and processes these events, transforming the data before it is persisted in a PostgreSQL database. Finally, a Streamlit interactive dashboard visualizes the flight positions, statuses (On Time, Delayed, Cancelled), and other details in real-time. All services are containerized and orchestrated using Docker Compose for a robust and reproducible environment.
 
 ---
 
@@ -18,73 +17,6 @@ It generates fake flight events, streams them through Kafka, processes with Spar
 ---
 
 
-## ▶️ How to Run
-
-1. **Start the environment**
-   ```bash
-   docker-compose up -d
-   ```
-
-2. **Check containers**
-   ```bash
-   docker ps
-   ```
-
-3. **Run the data producer**
-   - Open the `script/producer.ipynb` notebook in **Anaconda environment**  
-   - Run it to generate fake flights data and send events to Kafka topic `flights`.
-
-4. **Verify Kafka topic**
-   - Open **Kafka UI** in your browser  at [http://localhost:8090](http://localhost:8090)  
-   - Check that topic `flights` is receiving messages  
-
-5. **Check PostgreSQL**
-   - Open **pgAdmin** at [http://localhost:8085](http://localhost:8085)  
-   - Login with:  
-     - Email: `admin@admin.com`  
-     - Password: `admin`  
-
-6. **Create PostgreSQL Connection**
-   - In pgAdmin, create a new server connection:
-     - **Name**: `postgres_general`  
-     - **Host**: `postgres`  
-     - **Port**: `5432`  
-     - **Username**: `admin`  
-     - **Password**: `admin`  
-
-7. **Create Database**
-   - Open **Query Tool** in pgAdmin and run:
-     ```sql
-     CREATE DATABASE flights_project;
-     ```
-
-8. **Create Flights Table**
-   - Connect to the `flights_project` database and run:
-     ```sql
-     CREATE TABLE flights (
-         flight_id VARCHAR PRIMARY KEY,
-         origin TEXT,
-         destination TEXT,
-         status TEXT,
-         departure_time BIGINT,
-         arrival_time BIGINT
-     );
-     ```
-
-9. **Run Spark Script**
-   - Open the `scripts` folder and copy the Spark script into a Jupyter Notebook.  
-   - Access Jupyter at [http://localhost:8888](http://localhost:8888).  
-   - Before running the script, install PostgreSQL driver:
-     ```bash
-     pip install psycopg2-binary
-     ```
-   - Run the notebook and confirm that records are being inserted into PostgreSQL.  
-
-10. **View Dashboard**
-   - Open the Streamlit app at [http://localhost:8501](http://localhost:8501)  
-   - Explore the **real-time flights map** and **flight statuses**.  
-
----
 
 ## 📊 Data Flow
 
@@ -99,32 +31,20 @@ It generates fake flight events, streams them through Kafka, processes with Spar
             ↓
      Streamlit Dashboard
 ```
+## 🖼️ Pictures frim the project 
 
----
 
-## 📝 Example Data
-
-```json
-{
-  "flight_id": "FL1001",
-  "origin": [40.6413, -73.7781],
-  "destination": [51.4700, -0.4543],
-  "status": "On Time",
-  "departure_time": 1695638400,
-  "arrival_time": 1695645600
-}
-```
-
----
-
-## 🧹 Clean up
-
-To stop and remove containers, volumes, and networks:
-
-```bash
-docker-compose down -v
-```
-
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+  <img src="https://github.com/user-attachments/assets/4ea23ed5-b901-46e7-b522-0ac3519fba70" 
+       alt="Screenshot of Project Map Dashboard" 
+       width="48%" 
+       style="max-width: 700px;"/>
+       
+  <img src="https://github.com/user-attachments/assets/6722c810-d950-44aa-a725-7cf9857b0103" 
+       alt="Screenshot of Project Status Dashboard" 
+       width="48%" 
+       style="max-width: 700px;"/>
+</div>
 ---
 
 ## 📌 Notes
